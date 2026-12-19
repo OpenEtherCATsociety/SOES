@@ -875,7 +875,7 @@ static void SDO_download (void)
                if (type == DTYPE_VISIBLE_STRING)
                {
                   /* pad with zeroes up to the maximum size of the entry */
-                  memset((objd + nsub)->data + size, 0, actsize - size);
+                  memset((uint8_t *)(objd + nsub)->data + size, 0, actsize - size);
                }
                else if ((type != DTYPE_OCTET_STRING) &&
                         (type != DTYPE_UNICODE_STRING) &&
@@ -903,7 +903,7 @@ static void SDO_download (void)
                   size = coesdo->mbxheader.length - COE_HEADERSIZE;
                   /* signal segmented transfer */
                   ESCvar.segmented = MBXSED;
-                  ESCvar.data = (objd + nsub)->data + size;
+                  ESCvar.data = (uint8_t *)(objd + nsub)->data + size;
                   ESCvar.index = index;
                   ESCvar.subindex = subindex;
                   ESCvar.flags = (objd + nsub)->flags;
@@ -1186,7 +1186,7 @@ static void SDO_downloadsegment (void)
       else
       {
          /* more segmented transfer needed: increase offset */
-         ESCvar.data += size;
+         ESCvar.data = (uint8_t *)ESCvar.data + size;
          /* number of bytes done */
          ESCvar.fragsleft += size;
       }
